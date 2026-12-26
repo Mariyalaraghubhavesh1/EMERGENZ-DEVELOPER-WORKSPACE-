@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1224">
+<title>Emergenz — Developer Workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#08101f;--panel:#0e1a30;--panel2:#12213b;--line:#203453;--text:#e8f0ff;--muted:#91a4c2;--blue:#4d9dff;--blue2:#176bdb;--green:#50d6b2;--red:#ff7185;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{height:100dvh;display:grid;grid-template-rows:58px 1fr 28px;min-height:0}
+.topbar{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:#0b1629;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:17px;white-space:nowrap}.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#54b5ff,#2458e8);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 5px 18px #2879ef55}
+.top-sub{color:var(--muted);font-size:12px;font-weight:500}.top-spacer{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:11px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:8px 11px;font-weight:600;font-size:12px;transition:.15s}.btn:hover{border-color:#4d9dff;background:#19345a}.btn.primary{background:linear-gradient(135deg,#287fe8,#1957c8);border-color:#438ff4;color:white}.btn.ghost{background:transparent}.btn.danger{color:#ff9cab}.btn:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 310px;min-height:0;overflow:hidden}
+.sidebar,.rightbar{background:#0b1629;min-height:0;overflow:auto}.sidebar{border-right:1px solid var(--line);padding:14px 10px}.rightbar{border-left:1px solid var(--line);padding:14px}
+.section-label{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:#7187a9;font-weight:800;padding:12px 9px 7px}
+.navitem{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;background:transparent;color:#a9bad4;text-align:left;border-radius:8px;font-size:13px}.navitem:hover,.navitem.active{background:#172b49;color:#fff}.navitem.active{box-shadow:inset 2px 0 var(--blue)}.navicon{width:18px;text-align:center;color:#7eb9ff}
+.filetools{display:flex;gap:6px;padding:4px 7px}.filetools .btn{flex:1;padding:7px 4px}.filetree{padding:4px 4px}.file-row{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:7px;color:#aebed6;cursor:pointer;font-size:12px;min-width:0}.file-row:hover,.file-row.active{background:#172b49;color:#fff}.file-row .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.file-row .remove{opacity:0;border:0;background:transparent;color:#ff9cab}.file-row:hover .remove{opacity:1}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#091326}
+.workspace-tabs{display:flex;align-items:center;gap:2px;min-height:42px;border-bottom:1px solid var(--line);padding:0 10px;overflow:auto;background:#0c182c}.tab{padding:10px 12px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;font-size:12px}.tab.active{color:#fff;border-color:var(--blue);background:#12213a}
+.toolbar{display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar .spacer{flex:1}.filename{font-size:12px;color:#b5c7e2;margin-right:6px}
+.editor-wrap{flex:1;min-height:0;display:flex;overflow:hidden;position:relative}.gutter{width:48px;overflow:hidden;padding:13px 9px 13px 0;text-align:right;color:#526987;background:#0a1425;border-right:1px solid #1a2a43;font:12px/1.65 ui-monospace,Consolas,monospace;white-space:pre;user-select:none}.editor{flex:1;min-width:0;resize:none;border:0;border-radius:0;background:#091326;color:#dce9ff;padding:13px 16px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2;outline:none;overflow:auto}.editor:focus{outline:none}.preview{width:100%;height:100%;border:0;background:white}.output-panel{height:180px;min-height:90px;border-top:1px solid var(--line);display:flex;flex-direction:column;background:#08111f}.output-head{padding:7px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);color:#a9bad4;font-size:11px}.output{padding:10px 13px;margin:0;overflow:auto;white-space:pre-wrap;color:#c5d6ef;font:12px/1.5 ui-monospace,monospace;flex:1}
+.panel-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.panel-title{font-weight:750;font-size:13px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted)}.small{font-size:11px}.field{width:100%;background:#081426;color:var(--text);border:1px solid #263d5f;border-radius:7px;padding:9px;margin:4px 0 8px}.field::placeholder{color:#6f83a2}.chatlog{height:230px;overflow:auto;background:#081426;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px;white-space:pre-wrap}.bubble{padding:8px 9px;border-radius:8px;margin:6px 0;background:#132541}.bubble.user{background:#153b68}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px;border-radius:8px;background:#0a1629;border:1px solid #1e3452}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}
+.mobile-nav{display:none}.statusbar{display:flex;align-items:center;gap:15px;padding:0 12px;background:#1556b7;color:white;font-size:10px}.statusbar .spacer{flex:1}
+.empty{height:100%;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:7px}
+.view{display:none;min-height:0;overflow:auto;flex:1;padding:18px}.view.active{display:block}.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dashcard{background:linear-gradient(145deg,#122442,#0e1a30);border:1px solid var(--line);border-radius:12px;padding:16px}.dashcard h3{margin:0 0 6px;font-size:14px}.dashcard p{margin:0;color:var(--muted);font-size:12px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.dashhead h1{font-size:22px;margin:0}.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.feature{padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d1b31}.feature b{display:block;margin-bottom:4px}.feature span{font-size:11px;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:#020817b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(500px,100%);background:#0e1a30;border:1px solid #294365;border-radius:14px;padding:18px;box-shadow:var(--shadow)}.modal h2{margin:0 0 12px;font-size:17px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+body.light{--bg:#eef3fb;--panel:#fff;--panel2:#e6eef9;--line:#cfdaea;--text:#17243a;--muted:#62748f;background:var(--bg);color:var(--text)}body.light .topbar,body.light .sidebar,body.light .rightbar{background:#f7faff}body.light .main{background:#f0f5fc}body.light .workspace-tabs{background:#e8f0fb}body.light .editor{background:#f8fbff;color:#17243a}body.light .gutter{background:#edf3fb}body.light .output-panel{background:#edf3fb}body.light .field,body.light .chatlog{background:#f8fbff;color:#17243a}body.light .panel-card,body.light .dashcard,body.light .feature{background:#fff}body.light .navitem{color:#536783}
+@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)}.rightbar{display:none}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body{overflow:hidden}.app{grid-template-rows:54px 1fr 52px 28px}.mobile-nav{display:flex;align-items:stretch;justify-content:space-around;gap:2px;background:#0b1629;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.mobile-nav button{flex:1;border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px 1px}.mobile-nav button.active{color:var(--blue);background:#142744}.mobile-nav button span{display:block;font-size:17px;line-height:20px}.topbar{padding:0 10px;gap:8px}.top-sub,.topbar .pill{display:none}.brand{font-size:15px}.layout{grid-template-columns:1fr;grid-template-rows:1fr}.sidebar{display:none}.main{grid-row:1}.view{padding:13px}.dashboard-grid{grid-template-columns:1fr 1fr}.feature-list{grid-template-columns:1fr}.toolbar{gap:5px;padding:7px}.toolbar .btn{padding:7px 8px}.editor{font-size:12px;padding:10px}.gutter{width:36px;font-size:11px}.workspace-tabs{min-height:38px}.output-panel{height:145px}.statusbar{gap:8px}.statusbar .hide-mobile{display:none}}
+@media(max-width:420px){.dashboard-grid{grid-template-columns:1fr}.topbar .btn{padding:7px}.toolbar .filename{max-width:90px;overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">E</div>Emergenz <span class="top-sub">Developer Workspace</span></div>
+  <div class="top-spacer"></div><span class="pill" id="saveState">Local workspace</span>
+  <button class="btn ghost" id="themeBtn" title="Toggle theme">◐ Theme</button>
+  <button class="btn primary" id="newTop">＋ New file</button>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="section-label">Workspace</div>
+  <button class="navitem active" data-view="dashboard"><span class="navicon">⌂</span> Overview</button>
+  <button class="navitem" data-view="editorView"><span class="navicon">⌘</span> Editor</button>
+  <button class="navitem" data-view="runnerView"><span class="navicon">▶</span> Run & Preview</button>
+  <button class="navitem" data-view="gitView"><span class="navicon">⌥</span> GitHub</button>
+  <button class="navitem" data-view="aiView"><span class="navicon">✧</span> AI Assistant</button>
+  <button class="navitem" data-view="shareView"><span class="navicon">↗</span> Share & Export</button>
+  <div class="section-label">Files <span id="fileCount" class="muted"></span></div>
+  <div class="filetools"><button class="btn" id="newFile">＋ New</button><button class="btn" id="openFiles">⇧ Import</button></div>
+  <input type="file" id="filePicker" multiple hidden>
+  <div id="fileTree" class="filetree"></div>
+  <div class="section-label">Quick actions</div>
+  <button class="navitem" id="saveAction"><span class="navicon">▣</span> Save current</button>
+  <button class="navitem" id="downloadAction"><span class="navicon">↓</span> Download current</button>
+</aside>
+<main class="main">
+  <div class="workspace-tabs" id="tabs"><div class="tab active">Welcome</div></div>
+  <div class="toolbar" id="editorToolbar">
+    <span class="filename" id="currentName">No file selected</span>
+    <button class="btn primary" id="runBtn">▶ Run</button>
+    <button class="btn" id="formatBtn">Format</button>
+    <button class="btn" id="findBtn">Find</button>
+    <span class="spacer"></span>
+    <button class="btn" id="saveBtn">Save</button>
+    <button class="btn" id="downloadBtn">↓</button>
+  </div>
+  <section class="view active" id="dashboard">
+    <div class="dashhead"><div><h1>Welcome to Emergenz</h1><div class="muted">Your all-in-one space to create, code, run and evolve.</div></div><button class="btn primary" id="startCoding">＋ Start coding</button></div>
+    <div class="dashboard-grid">
+      <div class="dashcard"><h3>Files in workspace</h3><p><b id="statFiles">0</b> saved locally in this browser</p></div>
+      <div class="dashcard"><h3>Open file</h3><p id="statCurrent">No file selected</p></div>
+      <div class="dashcard"><h3>Execution</h3><p>HTML, JavaScript, Python, SQL, Markdown, JSON and remote languages</p></div>
+    </div>
+    <h3 style="font-size:14px;margin:22px 0 8px">Workspace tools</h3>
+    <div class="feature-list">
+      <div class="feature"><b>⌘ Code editor</b><span>Write and manage source files with tabs, line numbers, find and formatting helpers.</span></div>
+      <div class="feature"><b>▶ Run & preview</b><span>Preview web files, execute supported scripts and inspect console output.</span></div>
+      <div class="feature"><b>⌥ GitHub</b><span>Browse repositories and commit the current text file with a personal token for this session.</span></div>
+      <div class="feature"><b>✧ AI assistant</b><span>Ask for explanations, debugging guidance and code improvement suggestions.</span></div>
+    </div>
+    <p class="muted small" style="margin-top:18px">Tip: Your files are stored in this browser only. Export backups regularly. This single-file edition does not provide cloud sync or multi-user accounts.</p>
+  </section>
+  <section class="view" id="editorView">
+    <div class="editor-wrap"><div class="gutter" id="gutter">1</div><textarea class="editor" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor" placeholder="Create a file or open one from your device..."></textarea></div>
+  </section>
+  <section class="view" id="runnerView">
+    <div class="panel-card"><div class="panel-title">Run & Preview <span class="muted small" id="runStatus">Ready</span></div>
+      <div class="muted small">Web files run in a sandboxed preview. Python and SQL load their runtime libraries from CDNs on first use. Other languages use the configurable external Piston service.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn primary" id="runPage">▶ Run current file</button><button class="btn" id="clearOutput">Clear output</button></div>
+      <iframe id="preview" class="preview" title="Code preview" sandbox="allow-scripts allow-modals"></iframe>
+    </div>
+  </section>
+  <section class="view" id="gitView">
+    <div class="panel-card"><div class="panel-title">GitHub connection <span class="muted small" id="authState">Checking sign-in…</span></div>
+      <p class="muted small">Recommended: sign in through the secure server connection. A personal access token remains available only as a local fallback.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn primary" id="githubLogin">Sign in with GitHub</button><button class="btn" id="githubLogout">Sign out</button></div>
+      <p class="muted small">Use a fine-grained personal access token with only the repository permissions you need. This static app cannot protect a token from malicious scripts; a backend OAuth flow is recommended for production.</p>
+      <label class="small" for="githubToken">Personal access token</label><input class="field" id="githubToken" type="password" autocomplete="off" placeholder="Paste token for this browser session">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="loadRepos">Load repositories</button><button class="btn" id="clearToken">Clear token</button></div>
+      <label class="small" for="repoSelect">Repository</label><select class="field" id="repoSelect"><option value="">Choose a repository</option></select>
+      <label class="small" for="branchInput">Branch (optional)</label><input class="field" id="branchInput" placeholder="Default branch">
+      <div id="repoTree" class="small muted"></div>
+    </div>
+    <div class="panel-card"><div class="panel-title">Commit current file</div>
+      <label class="small" for="repoPath">Repository path</label><input class="field" id="repoPath" placeholder="src/app.js">
+      <label class="small" for="commitMessage">Commit message</label><input class="field" id="commitMessage" value="Update from Emergenz">
+      <button class="btn primary" id="commitFile">Commit & push</button><p class="small muted" id="gitStatus" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="view" id="aiView">
+    <div class="panel-card"><div class="panel-title">AI coding assistant <span class="muted small" id="aiCounter">No local quota guarantee</span></div>
+      <div class="muted small">Do not paste passwords, API keys, personal data or confidential code. Prompts are sent to the configured third-party AI endpoint.</div>
+      <div class="chatlog" id="chatLog" aria-live="polite"><div class="muted">Ask for a code explanation, debugging ideas or a refactor.</div></div>
+      <textarea class="field" id="aiPrompt" rows="4" style="resize:vertical" placeholder="Ask about code, errors or an implementation idea..."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="askAI">Ask AI</button><button class="btn" id="askFile">Ask about open file</button><button class="btn" id="clearChat">Clear chat</button></div>
+      <label class="small" for="aiEndpoint">AI endpoint (optional)</label><input class="field" id="aiEndpoint" value="https://text.pollinations.ai/" aria-label="AI endpoint">
+    </div>
+  </section>
+  <section class="view" id="shareView">
+    <div class="panel-card"><div class="panel-title">Cloud workspace</div><p class="muted small">Save or restore your workspace to your signed-in account. Cloud sync requires the Emergenz server to be deployed and configured.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="cloudSave">Save to cloud</button><button class="btn" id="cloudLoad">Load from cloud</button></div><p class="small muted" id="cloudStatus" aria-live="polite"></p></div>
+    <div class="panel-card"><div class="panel-title">Share & export</div>
+      <p class="muted small">Export the current file or download a JSON backup of your entire local workspace.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="exportFile">Download current file</button><button class="btn" id="backupAll">Backup workspace JSON</button><button class="btn" id="importBackup">Restore workspace backup</button><button class="btn" id="copyCurrent">Copy current file</button></div>
+      <input type="file" id="backupPicker" accept=".json,application/json" hidden>
+      <p class="small muted" id="shareStatus" aria-live="polite"></p>
+    </div>
+    <div class="panel-card"><div class="panel-title">Create a GitHub Gist</div><p class="small muted">Requires a GitHub token with gist permission. Public Gists are visible to everyone; secret Gists are unlisted, not private.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="secretGist">Create secret Gist</button><button class="btn" id="publicGist">Create public Gist</button></div><p class="small" id="gistStatus"></p>
+    </div>
+  </section>
+  <div class="output-panel" id="outputPanel"><div class="output-head"><b>Console / Output</b><span class="muted" id="outputMeta">Ready</span><span style="flex:1"></span><button class="btn" id="hideOutput">Hide</button></div><pre class="output" id="output" aria-live="polite"></pre></div>
+</main>
+<aside class="rightbar">
+  <div class="panel-card"><div class="panel-title">Quick info</div><div class="statgrid"><div class="stat"><b id="rightFiles">0</b><span>Files</span></div><div class="stat"><b id="rightLines">0</b><span>Lines open</span></div></div></div>
+  <div class="panel-card"><div class="panel-title">File details</div><div class="small muted" id="fileDetails">Select a file to see its details.</div></div>
+  <div class="panel-card"><div class="panel-title">Keyboard shortcuts</div><div class="small muted">Ctrl / ⌘ + S — Save<br>Ctrl / ⌘ + Enter — Run<br>Ctrl / ⌘ + F — Find<br>Tab — Insert indentation</div></div>
+  <div class="panel-card"><div class="panel-title">Important</div><div class="small muted">This is a client-side workspace. Code execution and AI may use third-party services. Review their privacy policies before sending code.</div></div>
+</aside>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
+  <button data-view="dashboard" class="active"><span>⌂</span>Home</button>
+  <button data-view="editorView"><span>⌘</span>Editor</button>
+  <button data-view="runnerView"><span>▶</span>Run</button>
+  <button data-view="gitView"><span>⌥</span>Git</button>
+  <button data-view="aiView"><span>✧</span>AI</button>
+  <button data-view="shareView"><span>↗</span>Share</button>
+</nav>
+<footer class="statusbar"><span id="statusText">Ready</span><span class="spacer"></span><span id="languageStatus">Plain text</span><span class="hide-mobile" id="cursorStatus">Ln 1, Col 1</span><span>Emergenz</span></footer>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h2 id="modalTitle">Create file</h2><label class="small" for="modalInput">File name</label><input class="field" id="modalInput" placeholder="example.js"><div class="modal-actions"><button class="btn" id="modalCancel">Cancel</button><button class="btn primary" id="modalOk">Create</button></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='emergenz_workspace_v2';
+let files={},current='',openTabs=[],activeView='dashboard',dirty=false,pyodide=null,sqljs=null,githubToken='';
+const languageMap={c:'c',cpp:'c++',cc:'c++',java:'java',go:'go',rs:'rust',rb:'ruby',php:'php',sh:'bash',lua:'lua',kt:'kotlin',swift:'swift',cs:'csharp',ts:'typescript',pl:'perl'};
+function safeText(v){return String(v??'')}
+function extension(n){return (n.split('.').pop()||'').toLowerCase()}
+function setStatus(s){$('statusText').textContent=s}
+function output(s){$('output').textContent=safeText(s)}
+function saveStore(){try{localStorage.setItem(STORE,JSON.stringify(files));$('saveState').textContent='Saved locally';setStatus('Workspace saved')}catch(e){setStatus('Storage full — export a backup');alert('Browser storage is full. Download a workspace backup and remove large files.')}}
+function loadStore(){try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))files=raw}catch(e){files={}}}
+function updateStats(){const count=Object.keys(files).length,lines=$('code').value.split('\n').length;$('fileCount').textContent='('+count+')';$('statFiles').textContent=count;$('rightFiles').textContent=count;$('rightLines').textContent=lines;$('statCurrent').textContent=current||'No file selected';$('fileDetails').textContent=current?`${current}\n${new Blob([files[current]||'']).size.toLocaleString()} bytes\n.${extension(current)} file`:'Select a file to see its details.'}
+function renderTree(){const tree=$('fileTree');tree.replaceChildren();const names=Object.keys(files).sort((a,b)=>a.localeCompare(b));if(!names.length){const p=document.createElement('p');p.className='small muted';p.textContent='No files yet.';tree.append(p)}names.forEach(n=>{const row=document.createElement('div');row.className='file-row'+(n===current?' active':'');const icon=document.createElement('span');icon.textContent=({js:'JS',html:'<>',css:'#',py:'Py',json:'{}',md:'Md'})[extension(n)]||'·';const label=document.createElement('span');label.className='fname';label.textContent=n;label.title=n;const del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Delete '+n;del.setAttribute('aria-label',del.title);row.append(icon,label,del);label.addEventListener('click',()=>openFile(n));icon.addEventListener('click',()=>openFile(n));del.addEventListener('click',e=>{e.stopPropagation();deleteFile(n)});tree.append(row)});updateStats()}
+function renderTabs(){const t=$('tabs');t.replaceChildren();if(!openTabs.length){const d=document.createElement('div');d.className='tab active';d.textContent='Welcome';t.append(d);return}openTabs.forEach(n=>{const d=document.createElement('div');d.className='tab'+(n===current?' active':'');d.textContent=n;d.title=n;d.addEventListener('click',()=>openFile(n));t.append(d)})}
+function openFile(n){if(!(n in files))return;current=n;if(!openTabs.includes(n))openTabs.push(n);$('code').value=files[n];$('currentName').textContent=n;$('languageStatus').textContent=extension(n).toUpperCase()||'Text';dirty=false;$('saveState').textContent='Saved locally';renderTree();renderTabs();updateGutter();showView('editorView');setStatus('Opened '+n)}
+function createFile(name){name=name.trim();if(!name)return;if(name.includes('/')||name.includes('\\')){alert('Use a simple filename. Folder paths can be added in a future version.');return}if(name in files&&!confirm('A file with this name exists. Replace it?'))return;files[name]='';saveStore();openFile(name)}
+function deleteFile(n){if(!confirm('Delete '+n+' from this browser workspace?'))return;delete files[n];openTabs=openTabs.filter(x=>x!==n);if(current===n){current=openTabs[openTabs.length-1]||'';if(current)openFile(current);else{$('code').value='';$('currentName').textContent='No file selected';renderTabs();updateGutter()}}saveStore();renderTree();renderTabs()}
+function saveCurrent(){if(!current){promptCreate();return}files[current]=$('code').value;dirty=false;saveStore();renderTree();$('saveState').textContent='Saved locally';setStatus('Saved '+current)}
+function download(name,content){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function downloadCurrent(){if(!current){alert('Open a file first.');return}saveCurrent();download(current,$('code').value)}
+function promptCreate(){ $('modalTitle').textContent='Create a new file';$('modalInput').value='untitled.js';$('modalBackdrop').classList.add('open');$('modalInput').focus()}
+function showView(id){activeView=id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navitem[data-view],.mobile-nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const editor=id==='editorView';$('editorToolbar').style.display=editor?'flex':'none';$('outputPanel').style.display=editor||id==='runnerView'?'flex':'none';if(id==='editorView')$('code').focus()}
+function updateGutter(){const n=$('code').value.split('\n').length;$('gutter').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('rightLines').textContent=n}
+function markDirty(){dirty=true;$('saveState').textContent='Unsaved changes';files[current]=$('code').value;updateGutter();updateStats()}
+function insertTab(){const el=$('code'),start=el.selectionStart,end=el.selectionEnd;el.setRangeText('  ',start,end,'end');markDirty()}
+function formatCode(){const ext=extension(current);try{if(ext==='json'){$('code').value=JSON.stringify(JSON.parse($('code').value),null,2);markDirty();output('JSON formatted successfully.')}else if(ext==='html'||ext==='htm'||ext==='js'||ext==='css')output('Basic formatting is not enabled for this language yet. Use a dedicated formatter for production-quality formatting.');else output('No formatter available for this file type.')}catch(e){output('Format error: '+e.message)}}
+function findText(){const q=prompt('Find text in current file:');if(!q)return;const i=$('code').value.toLowerCase().indexOf(q.toLowerCase());if(i<0){setStatus('Text not found');return}$('code').focus();$('code').setSelectionRange(i,i+q.length);setStatus('Match selected')}
+function appendLog(msg){const el=$('output');el.textContent+=(el.textContent?'\n':'')+msg;el.scrollTop=el.scrollHeight}
+let activeRunId='';
+window.addEventListener('message',e=>{if(e.source!==$('preview').contentWindow)return;if(!e.data||e.data.channel!=='emergenz-console'||e.data.runId!==activeRunId)return;appendLog(e.data.message)});
+function runWeb(){const n=current||'untitled.html',code=$('code').value;activeRunId=crypto.randomUUID?crypto.randomUUID():String(Date.now());const runId=activeRunId;const bridge=`<script>(function(){const id=${JSON.stringify(runId)};['log','warn','error'].forEach(k=>{const orig=console[k];console[k]=(...a)=>{parent.postMessage({channel:'emergenz-console',runId:id,message:(k==='log'?'':k+': ')+a.map(x=>{try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(' ')},'*');orig.apply(console,a)}});window.addEventListener('error',e=>parent.postMessage({channel:'emergenz-console',runId:id,message:'Error: '+e.message},'*'));})();<\/script>`;
+let doc;if(/\.html?$/i.test(n)){doc=code;if(/<head\b[^>]*>/i.test(doc))doc=doc.replace(/<head\b[^>]*>/i,m=>m+bridge);else doc=bridge+doc}else{doc='<!doctype html><html><head><meta charset="utf-8">'+bridge+'</head><body><script>'+code.replace(/<\/script/gi,'<\\/script')+'<\/script></body></html>'}
+$('preview').srcdoc=doc;$('runStatus').textContent='Preview loaded';appendLog('Loaded '+n+' in sandboxed preview.');}
+async function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Could not load runtime library. Check your internet connection.'));document.head.append(s)})}
+async function runCurrent(){if(!current){alert('Create or open a file first.');return}saveCurrent();const ext=extension(current),code=$('code').value;output('');$('runStatus').textContent='Running…';showView('runnerView');try{
+ if(['html','htm','js'].includes(ext)){runWeb();return}
+ if(ext==='json'){const obj=JSON.parse(code);output('Valid JSON\n\n'+JSON.stringify(obj,null,2));$('runStatus').textContent='Success';return}
+ if(ext==='md'){const safe=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');$('preview').srcdoc='<pre style="white-space:pre-wrap;font:15px system-ui;padding:20px">'+safe+'</pre>';$('runStatus').textContent='Markdown text preview';return}
+ if(ext==='py'){appendLog('Loading Python runtime…');if(!pyodide){await loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');pyodide=await loadPyodide()}let logs=[];pyodide.setStdout({batched:s=>logs.push(s)});pyodide.setStderr({batched:s=>logs.push('stderr: '+s)});try{await pyodide.runPythonAsync(code)}catch(e){logs.push('Error: '+e.message)}output(logs.join('\n')||'Execution completed with no output.');$('runStatus').textContent='Finished';return}
+ if(ext==='sql'){appendLog('Loading SQLite runtime…');if(!sqljs){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js');sqljs=await initSqlJs({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f})}const db=new sqljs.Database();const res=db.exec(code);output(res.length?res.map(r=>r.columns.join(' | ')+'\n'+r.values.map(v=>v.join(' | ')).join('\n')).join('\n\n'):'SQL completed successfully (no rows returned).');$('runStatus').textContent='Finished';return}
+ if(languageMap[ext]){appendLog('Sending source to the configured code execution service…');const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:languageMap[ext],version:'*',code})});const j=await r.json();if(!r.ok)throw new Error(j.message||'Remote runner error');const x=j.run||{};output((j.compile&&j.compile.stderr?'Compile: '+j.compile.stderr+'\n':'')+(x.output||x.stdout||x.stderr||'No output')+'\n\nExit code: '+x.code);$('runStatus').textContent='Remote run complete';return}
+ throw new Error('No runner for .'+ext+' files. Supported: HTML, JS, Python, SQL, Markdown, JSON and listed remote languages.')
+ }catch(e){output('Execution error: '+e.message);$('runStatus').textContent='Error'}}
+function token(){return $('githubToken').value.trim()}
+async function gh(url,opts={}){let r;if(backendSession){r=await fetch('/api/github'+url,{...opts,credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts.headers||{})}})}else{if(!token())throw new Error('Sign in with GitHub or enter a session-only personal access token.');r=await fetch('https://api.github.com'+url,{...opts,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token(),...(opts.headers||{})}})}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||j.message||('GitHub HTTP '+r.status));return j}
+async function loadRepos(){try{$('gitStatus').textContent='Loading repositories…';const repos=await gh('/user/repos?per_page=100&sort=updated');$('repoSelect').replaceChildren(new Option('Choose a repository',''));repos.forEach(r=>$('repoSelect').add(new Option(r.full_name,r.full_name)));$('gitStatus').textContent='Loaded '+repos.length+' repositories.'}catch(e){$('gitStatus').textContent='Error: '+e.message}}
+function branchQuery(){const b=$('branchInput').value.trim();return b?'?ref='+encodeURIComponent(b):''}
+async function loadDir(path=''){const repo=$('repoSelect').value;if(!repo)return;try{const data=await gh('/repos/'+repo+'/contents/'+path+branchQuery());const wrap=$('repoTree');wrap.replaceChildren();if(path){const up=document.createElement('button');up.className='btn';up.textContent='↑ Parent folder';up.addEventListener('click',()=>loadDir(path.split('/').slice(0,-1).join('/')));wrap.append(up)}data.forEach(item=>{const b=document.createElement('button');b.className='navitem';b.textContent=(item.type==='dir'?'📁 ':'📄 ')+item.name;b.addEventListener('click',()=>item.type==='dir'?loadDir(item.path):pullFile(item.path));wrap.append(b)})}catch(e){$('gitStatus').textContent='Browse error: '+e.message}}
+async function pullFile(path){try{const d=await gh('/repos/'+$('repoSelect').value+'/contents/'+path+branchQuery());if(d.encoding!=='base64')throw new Error('Unsupported file encoding');const binary=atob(d.content.replace(/\s/g,''));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const text=new TextDecoder().decode(bytes);files[path.split('/').pop()]=text;saveStore();$('repoPath').value=path;openFile(path.split('/').pop())}catch(e){$('gitStatus').textContent='Pull error: '+e.message}}
+async function commitFile(){const repo=$('repoSelect').value,path=$('repoPath').value.trim();if(!repo||!path){$('gitStatus').textContent='Choose a repository and enter a file path.';return}try{if(!current)throw new Error('Open a file first.');saveCurrent();let sha;try{sha=(await gh('/repos/'+repo+'/contents/'+encodeURIComponent(path).replace(/%2F/g,'/')+branchQuery())).sha}catch(e){if(!String(e.message).includes('Not Found'))throw e}const bytes=new TextEncoder().encode($('code').value);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const content=btoa(binary);const body={message:$('commitMessage').value||'Update '+path,content,sha};const branch=$('branchInput').value.trim();if(branch)body.branch=branch;await gh('/repos/'+repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',body:JSON.stringify(body)});$('gitStatus').textContent='Committed '+path+' successfully.'}catch(e){$('gitStatus').textContent='Commit error: '+e.message}}
+async function refreshAuth(){try{const r=await fetch('/api/auth/me',{credentials:'same-origin'});const j=await r.json();backendSession=!!j.authenticated;$('authState').textContent=backendSession?'Signed in: '+(j.user?.login||'GitHub'):'Not signed in';$('githubLogin').textContent=backendSession?'GitHub connected':'Sign in with GitHub';}catch(e){backendSession=false;$('authState').textContent='Local-only mode';}}
+async function cloudSave(){try{saveCurrent();const r=await fetch('/api/workspace',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({files})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Cloud save failed');$('cloudStatus').textContent='Workspace saved to your account.';}catch(e){$('cloudStatus').textContent='Cloud save: '+e.message;}}
+async function cloudLoad(){try{const r=await fetch('/api/workspace',{credentials:'same-origin'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Cloud load failed');if(!j.files)throw new Error('No saved cloud workspace found.');if(!confirm('Load cloud workspace? Files with matching names will be replaced.'))return;files=j.files;saveStore();renderTree();if(Object.keys(files).length)openFile(Object.keys(files)[0]);$('cloudStatus').textContent='Cloud workspace loaded.';}catch(e){$('cloudStatus').textContent='Cloud load: '+e.message;}}
+function chat(role,msg){const d=document.createElement('div');d.className='bubble '+(role==='You'?'user':'');const b=document.createElement('b');b.textContent=role+': ';const span=document.createElement('span');span.textContent=msg;d.append(b,span);$('chatLog').append(d);$('chatLog').scrollTop=$('chatLog').scrollHeight}
+async function askAI(withFile=false){let prompt=$('aiPrompt').value.trim();if(withFile){if(!current){alert('Open a file first.');return}prompt+=(prompt?'\n\n':'')+'Please review this file:\n'+$('code').value.slice(0,12000)}if(!prompt)return;chat('You',prompt);$('aiPrompt').value='';chat('Emergenz AI','Thinking…');const last=$('chatLog').lastElementChild;try{let answer;if(backendSession){const r=await fetch('/api/ai',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const j=await r.json();if(!r.ok)throw new Error(j.error||'AI request failed');answer=j.answer}else{const endpoint=$('aiEndpoint').value.trim();if(!endpoint)throw new Error('Enter an AI endpoint or configure the server AI provider.');const url=endpoint.replace(/\/+$/,'')+'/'+encodeURIComponent(prompt.slice(0,12000));const r=await fetch(url);if(!r.ok)throw new Error('AI service returned HTTP '+r.status);answer=await r.text()}last.lastElementChild.textContent=answer||'No response received.'}catch(e){last.lastElementChild.textContent='AI request failed: '+e.message}}
+function backup(){download('emergenz-workspace-backup.json',JSON.stringify({app:'Emergenz',version:2,files},null,2))}
+async function restoreBackup(file){try{const data=JSON.parse(await file.text());const incoming=data.files;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw new Error('Invalid backup format');if(!confirm('Restore backup? Files with matching names will be replaced.'))return;Object.entries(incoming).forEach(([k,v])=>{if(typeof v==='string')files[k]=v});saveStore();renderTree();$('shareStatus').textContent='Workspace backup restored.'}catch(e){$('shareStatus').textContent='Restore failed: '+e.message}}
+async function copyCurrent(){try{await navigator.clipboard.writeText($('code').value);$('shareStatus').textContent='Copied current file.'}catch(e){$('shareStatus').textContent='Clipboard access unavailable. Download the file instead.'}}
+async function createGist(isPublic){try{if(!current)throw new Error('Open a file first.');const body={description:'Created with Emergenz',public:isPublic,files:{[current]:{content:$('code').value||' '}}};const g=await gh('/gists',{method:'POST',body:JSON.stringify(body)});$('gistStatus').textContent='Created: '+g.html_url;const a=document.createElement('a');a.href=g.html_url;a.textContent='Open Gist';a.target='_blank';a.rel='noopener noreferrer';$('gistStatus').append(' ',a)}catch(e){$('gistStatus').textContent='Gist error: '+e.message}}
+function syncScroll(){ $('gutter').scrollTop=$('code').scrollTop }
+async function extractPDF(file){
+  if(!window.pdfjsLib){
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const data=new Uint8Array(await file.arrayBuffer());
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const pages=[];
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i),content=await page.getTextContent();
+    pages.push(content.items.map(item=>item.str).join(' '));
+  }
+  return pages.map((t,i)=>`--- Page ${i+1} ---\\n${t}`).join('\\n\\n');
+}
+async function extractDOCX(file){
+  if(!window.JSZip) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  const zip=await JSZip.loadAsync(await file.arrayBuffer());
+  const entry=zip.file('word/document.xml');
+  if(!entry) throw new Error('This DOCX file has no readable main document.');
+  const xml=await entry.async('text');
+  const doc=new DOMParser().parseFromString(xml,'application/xml');
+  if(doc.querySelector('parsererror')) throw new Error('The DOCX document XML could not be parsed.');
+  const paragraphs=[...doc.getElementsByTagName('w:p')].map(p=>{
+    let out='';
+    for(const node of p.getElementsByTagName('*')){
+      if(node.localName==='t') out+=node.textContent;
+      else if(node.localName==='tab') out+='\\t';
+      else if(node.localName==='br' || node.localName==='cr') out+='\\n';
+    }
+    return out;
+  });
+  return paragraphs.join('\\n');
+}
+function init(){loadStore();renderTree();renderTabs();updateGutter();$('code').addEventListener('input',markDirty);$('code').addEventListener('scroll',syncScroll);$('code').addEventListener('click',cursorInfo);$('code').addEventListener('keyup',cursorInfo);$('code').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();insertTab()}});document.querySelectorAll('.navitem[data-view],.mobile-nav [data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('newFile').addEventListener('click',promptCreate);$('newTop').addEventListener('click',promptCreate);$('startCoding').addEventListener('click',promptCreate);$('openFiles').addEventListener('click',()=>$('filePicker').click());$('filePicker').addEventListener('change',async e=>{for(const f of e.target.files){try{if(f.size>10*1024*1024)throw new Error('File exceeds 10 MB import limit');const ext=extension(f.name);let text;if(ext==='pdf')text=await extractPDF(f);else if(ext==='docx')text=await extractDOCX(f);else text=await f.text();files[f.name]=text}catch(err){alert(f.name+': '+err.message)}}saveStore();renderTree();e.target.value=''});
+$('saveBtn').addEventListener('click',saveCurrent);$('saveAction').addEventListener('click',saveCurrent);$('downloadBtn').addEventListener('click',downloadCurrent);$('downloadAction').addEventListener('click',downloadCurrent);$('runBtn').addEventListener('click',runCurrent);$('runPage').addEventListener('click',runCurrent);$('formatBtn').addEventListener('click',formatCode);$('findBtn').addEventListener('click',findText);$('clearOutput').addEventListener('click',()=>output(''));$('hideOutput').addEventListener('click',()=>$('outputPanel').style.display='none');
+$('githubLogin').addEventListener('click',()=>{location.href='/api/auth/github'});$('githubLogout').addEventListener('click',async()=>{await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'});backendSession=false;await refreshAuth();$('gitStatus').textContent='Signed out.'});$('cloudSave').addEventListener('click',cloudSave);$('cloudLoad').addEventListener('click',cloudLoad);$('loadRepos').addEventListener('click',loadRepos);$('repoSelect').addEventListener('change',()=>loadDir(''));$('commitFile').addEventListener('click',commitFile);$('clearToken').addEventListener('click',()=>{$('githubToken').value='';githubToken='';$('gitStatus').textContent='Token cleared from this page.'});
+$('askAI').addEventListener('click',()=>askAI(false));$('askFile').addEventListener('click',()=>askAI(true));$('clearChat').addEventListener('click',()=>$('chatLog').replaceChildren());$('aiPrompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))askAI(false)});
+$('exportFile').addEventListener('click',downloadCurrent);$('backupAll').addEventListener('click',backup);$('importBackup').addEventListener('click',()=>$('backupPicker').click());$('backupPicker').addEventListener('change',e=>{if(e.target.files[0])restoreBackup(e.target.files[0]);e.target.value=''});$('copyCurrent').addEventListener('click',copyCurrent);$('secretGist').addEventListener('click',()=>createGist(false));$('publicGist').addEventListener('click',()=>createGist(true));
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');$('themeBtn').textContent=document.body.classList.contains('light')?'☾ Dark':'◐ Theme'});
+$('modalCancel').addEventListener('click',()=>$('modalBackdrop').classList.remove('open'));$('modalOk').addEventListener('click',()=>{const n=$('modalInput').value; $('modalBackdrop').classList.remove('open');createFile(n)});$('modalInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('modalOk').click()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveCurrent()}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runCurrent()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'&&activeView==='editorView'){e.preventDefault();findText()}});
+if(Object.keys(files).length){const first=Object.keys(files)[0];openFile(first);showView('dashboard')}refreshAuth();updateStats()}
+function cursorInfo(){const el=$('code'),before=el.value.slice(0,el.selectionStart),ln=before.split('\n').length,col=before.length-before.lastIndexOf('\n');$('cursorStatus').textContent=`Ln ${ln}, Col ${col}`}
+init();
+</script>
+</body>
+</html>
